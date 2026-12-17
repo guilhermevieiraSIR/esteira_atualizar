@@ -160,7 +160,7 @@ log(f"📄 Arquivo: {file['name']}  ID: {file_id}  Modificado: {file['modifiedTi
 # ========= DOWNLOAD =========
 log("⬇️  Baixando arquivo do Drive…")
 buf = io.BytesIO()
-request = drive.files().get_media(fileId=file_id)
+request = drive.files().get_media(fileId=file_id, supportsAllDrives=True)
 downloader = MediaIoBaseDownload(buf, request, chunksize=4 * 1024 * 1024)
 
 done = False
